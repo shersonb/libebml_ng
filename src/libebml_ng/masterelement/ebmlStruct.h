@@ -5,7 +5,6 @@
 #include <unordered_map>
 #include <vector>
 #include <variant>
-#include <ext/new_allocator.h>
 
 #include "base/ebmlMasterElement.h"
 #include "base/ebmlMasterElementType.h"
