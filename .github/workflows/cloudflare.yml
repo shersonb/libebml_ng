@@ -1,0 +1,55 @@
+name: Build & Deploy Cloudflare Worker
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 🔥 Install Emscripten properly
+      - name: Setup Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: latest
+
+      - name: Verify emcc
+        run: emcc -v
+
+      # 🔧 Fix permissions
+      - name: Make build script executable
+        run: chmod +x wasm/build.sh
+
+      # 🚀 Build WASM
+      - name: Build
+        run: ./wasm/build.sh
+
+      # ✅ Verify outputs (prevents silent CF failure)
+      - name: Verify build output
+        run: |
+          ls -lah wasm/
+          test -f wasm/libebml_ng.wasm
+          test -f wasm/libebml_ng.js
+
+      # 🔧 Ensure worker entry exists (just in case)
+      - name: Ensure worker entry
+        run: |
+          mkdir -p worker
+          if [ ! -f worker/index.js ]; then
+            echo "export default { fetch() { return new Response('ok') } }" > worker/index.js
+          fi
+
+      # 🚀 Deploy (only on main)
+      - name: Deploy to Cloudflare
+        if: github.ref == 'refs/heads/main'
+        run: |
+          npm install -g wrangler
+          wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}

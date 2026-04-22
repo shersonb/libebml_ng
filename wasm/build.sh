@@ -9,57 +9,28 @@ JS_OUT="${OUT_DIR}/libebml_ng.js"
 WASM_OUT="${OUT_DIR}/libebml_ng.wasm"
 SKIP_BUILD=0
 
-ensure_emcc() {
-  if command -v emcc >/dev/null 2>&1; then
-    return 0
-  fi
+JS_OUT="${OUT_DIR}/libebml_ng.js"
+WASM_OUT="${OUT_DIR}/libebml_ng.wasm"
 
-  if [[ -f "${JS_OUT}" && -f "${WASM_OUT}" ]]; then
-    echo "warning: emcc not found; using existing wasm artifacts." >&2
-    echo "  ${JS_OUT}" >&2
-    echo "  ${WASM_OUT}" >&2
-    SKIP_BUILD=1
-    return 0
-  fi
-
-  if ! command -v git >/dev/null 2>&1; then
-    echo "error: emcc not found and git is unavailable to bootstrap Emscripten." >&2
-    exit 1
-  fi
-
-  if ! command -v python3 >/dev/null 2>&1; then
-    echo "error: emcc not found and python3 is unavailable to bootstrap Emscripten." >&2
-    exit 1
-  fi
-
-  if [[ ! -d "${EMSDK_DIR}" ]]; then
-    echo "emcc not found; installing emsdk into ${EMSDK_DIR} ..."
-    git clone --depth 1 https://github.com/emscripten-core/emsdk.git "${EMSDK_DIR}"
-  fi
-
-  (
-    cd "${EMSDK_DIR}"
-    ./emsdk install "${EMSDK_VERSION}"
-    ./emsdk activate "${EMSDK_VERSION}"
-  )
-
-  # shellcheck disable=SC1090
-  source "${EMSDK_DIR}/emsdk_env.sh"
-
-  if ! command -v emcc >/dev/null 2>&1; then
-    echo "error: emsdk bootstrap completed, but emcc is still unavailable." >&2
-    exit 1
-  fi
-}
-
-ensure_emcc
-
-if [[ "${SKIP_BUILD}" -eq 1 ]]; then
-  exit 0
+# 🔥 Require emcc (installed by CI)
+if ! command -v emcc >/dev/null 2>&1; then
+  echo "error: emcc not found. Install Emscripten before running build." >&2
+  exit 1
 fi
 
-CPP_SOURCES=$(find "${ROOT_DIR}/src/libebml_ng" -type f -name '*.cpp' | tr '\n' ' ')
+echo "Using emcc: $(which emcc)"
 
+# ✅ Collect sources safely
+CPP_SOURCES=$(find "${ROOT_DIR}/src/libebml_ng" -type f -name '*.cpp')
+
+if [[ -z "${CPP_SOURCES}" ]]; then
+  echo "error: No C++ source files found." >&2
+  exit 1
+fi
+
+mkdir -p "${OUT_DIR}"
+
+# 🚀 Build WASM
 emcc \
   ${CPP_SOURCES} \
   "${ROOT_DIR}/wasm/bindings.cpp" \
@@ -75,6 +46,6 @@ emcc \
   -s EXPORTED_RUNTIME_METHODS="['UTF8ToString']" \
   -o "${JS_OUT}"
 
-echo "Built:"
+echo "✅ Built:"
 echo "  ${JS_OUT}"
 echo "  ${WASM_OUT}"
