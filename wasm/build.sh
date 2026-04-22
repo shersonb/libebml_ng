@@ -3,6 +3,11 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT_DIR="${ROOT_DIR}/wasm"
+EMSDK_DIR="${EMSDK_DIR:-${ROOT_DIR}/.emsdk}"
+EMSDK_VERSION="${EMSDK_VERSION:-latest}"
+JS_OUT="${OUT_DIR}/libebml_ng.js"
+WASM_OUT="${OUT_DIR}/libebml_ng.wasm"
+SKIP_BUILD=0
 
 JS_OUT="${OUT_DIR}/libebml_ng.js"
 WASM_OUT="${OUT_DIR}/libebml_ng.wasm"
