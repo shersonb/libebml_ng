@@ -58,6 +58,18 @@ The core of `libebml_ng` is its extensibility. In addition to built-in types, yo
 
 We welcome contributions! Please feel free to open a new issue or submit a pull request on the GitHub repository.
 
+## WASM Build & Deploy Pipeline
+
+`wasm/build.sh` now emits prebuilt artifacts to `build/wasm/` (`libebml_ng.js` and `libebml_ng.wasm`).
+
+- Build stage (GitHub Actions or local dev machine with Emscripten):
+  - Activate Emscripten
+  - Run `./wasm/build.sh`
+  - Publish/store `build/wasm/*` artifacts
+- Deploy stage (Cloudflare/Vercel):
+  - Uses prebuilt files from `build/wasm/`
+  - Does **not** compile with `emcc`
+
 ## License
 
 This project is licensed under the GNU Lesser General Public License Version 3. See the `LICENSE` file for details.
