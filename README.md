@@ -44,57 +44,6 @@ make
 sudo make install
 ```
 
-## WASM + Cloudflare Workers
-
-This repository now includes a minimal WebAssembly target for Cloudflare Workers.
-
-### Install Emscripten
-
-```bash
-git clone https://github.com/emscripten-core/emsdk.git
-cd emsdk
-./emsdk install latest
-./emsdk activate latest
-source ./emsdk_env.sh
-```
-
-### Build WASM artifacts
-
-From the repository root:
-
-```bash
-./wasm/build.sh
-```
-
-If `emcc` is not already installed, the script auto-installs `emsdk` under `.cache/emsdk` and continues the build.  
-To disable auto-install and use a preconfigured toolchain instead:
-
-```bash
-EMSDK_AUTO_INSTALL=0 ./wasm/build.sh
-```
-
-Expected output files:
-
-- `wasm/libebml_ng.js`
-- `wasm/libebml_ng.wasm`
-
-### Deploy to Cloudflare Workers
-
-1. Install Wrangler:
-
-```bash
-npm install --global wrangler
-```
-
-2. Authenticate and deploy:
-
-```bash
-wrangler login
-wrangler deploy
-```
-
-The worker entrypoint is `worker/index.js` and accepts `POST` requests with EBML binary data in the body.
-
 ## Using the Library
 
 The core of `libebml_ng` is its extensibility. In addition to built-in types, you can create your own custom EBML elements by inheriting from the core classes and implementing the necessary methods. For detailed instructions on this process, please refer to the following documentation pages:

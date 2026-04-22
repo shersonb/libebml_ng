@@ -3,42 +3,9 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT_DIR="${ROOT_DIR}/wasm"
-EMSDK_DIR="${EMSDK_DIR:-${ROOT_DIR}/.cache/emsdk}"
-EMSDK_VERSION="${EMSDK_VERSION:-latest}"
-EMSDK_AUTO_INSTALL="${EMSDK_AUTO_INSTALL:-1}"
-
-install_emscripten() {
-  mkdir -p "$(dirname "${EMSDK_DIR}")"
-
-  if [ ! -d "${EMSDK_DIR}" ]; then
-    echo "emcc not found. Bootstrapping emsdk into ${EMSDK_DIR}..."
-    git clone --depth 1 https://github.com/emscripten-core/emsdk.git "${EMSDK_DIR}"
-  fi
-
-  (
-    cd "${EMSDK_DIR}"
-    ./emsdk install "${EMSDK_VERSION}"
-    ./emsdk activate "${EMSDK_VERSION}"
-  )
-}
-
-load_emscripten_env() {
-  # shellcheck source=/dev/null
-  source "${EMSDK_DIR}/emsdk_env.sh" >/dev/null 2>&1
-}
 
 if ! command -v emcc >/dev/null 2>&1; then
-  if [ "${EMSDK_AUTO_INSTALL}" != "1" ]; then
-    echo "error: emcc not found and EMSDK_AUTO_INSTALL=0. Install emsdk or enable auto-install." >&2
-    exit 1
-  fi
-
-  install_emscripten
-  load_emscripten_env
-fi
-
-if ! command -v emcc >/dev/null 2>&1; then
-  echo "error: emcc is still unavailable after emsdk bootstrap." >&2
+  echo "error: emcc not found. Activate Emscripten first (e.g. source /path/to/emsdk_env.sh)." >&2
   exit 1
 fi
 
