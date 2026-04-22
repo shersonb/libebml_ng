@@ -26,23 +26,23 @@ The library uses a standard `autotools` build system.
 
 1. Clone the repository:
 
-@verbatim
+```bash
 git clone https://github.com/shersonb/libebml_ng.git
 cd libebml_ng
-@endverbatim
+```
 
 2. Run the `configure` script. This will check your system for a compatible C++ compiler.
 
-@verbatim
+```bash
 ./configure
-@endverbatim
+```
 
 3. Compile and install the library:
 
-@verbatim
+```bash
 make
 sudo make install
-@endverbatim
+```
 
 ## Using the Library
 
@@ -61,4 +61,3 @@ We welcome contributions! Please feel free to open a new issue or submit a pull 
 ## License
 
 This project is licensed under the GNU Lesser General Public License Version 3. See the `LICENSE` file for details.
-
