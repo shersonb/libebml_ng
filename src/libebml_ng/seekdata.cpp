@@ -35,6 +35,20 @@ namespace ebml {
     seekData_t::seekData_t(ebmlID_t ebmlID, vintWidth_t ebmlIDWidth, off_t offset, size_t dataSize, vintWidth_t sizeWidth)
     : ebmlID(ebmlID), ebmlIDWidth(ebmlIDWidth), offsetInParent(offset), dataSize(dataSize), sizeWidth(sizeWidth) {}
 
+    seekData_t::seekData_t(ebmlID_t ebmlID, vintWidth_t ebmlIDWidth, off_t offset, size_t dataSize, vintWidth_t sizeWidth, const ebmlElement_sp& ref)
+    : seekData_t(ebmlID, ebmlIDWidth, offset, dataSize, sizeWidth, ebmlElement_wp(ref)) {}
+
+    seekData_t::seekData_t(ebmlID_t ebmlID, vintWidth_t ebmlIDWidth, off_t offset, size_t dataSize, vintWidth_t sizeWidth, const ebmlElement_sp& ref, const ebmlElement_sp& parent)
+    : seekData_t(
+        ebmlID,
+        ebmlIDWidth,
+        offset,
+        dataSize,
+        sizeWidth,
+        ebmlElement_wp(ref),
+        ebmlMasterElement_wp(ebml_dynamic_pointer_cast<ebmlMasterElement>(parent))
+    ) {}
+
     seekData_t::seekData_t(ebmlID_t ebmlID, vintWidth_t ebmlIDWidth, off_t offset, size_t dataSize, vintWidth_t sizeWidth, ebmlElement_wp&& ref)
     : ebmlID(ebmlID), ebmlIDWidth(ebmlIDWidth), offsetInParent(offset), dataSize(dataSize), sizeWidth(sizeWidth), ref(std::move(ref)) {}
 

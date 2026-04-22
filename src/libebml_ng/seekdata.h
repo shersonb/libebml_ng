@@ -40,6 +40,8 @@ namespace ebml {
         seekData_t(ebmlElement&);
         seekData_t(const ebmlElement&);
         seekData_t(ebmlID_t, vintWidth_t, off_t, size_t, vintWidth_t);
+        seekData_t(ebmlID_t, vintWidth_t, off_t, size_t, vintWidth_t, const ebmlElement_sp&);
+        seekData_t(ebmlID_t, vintWidth_t, off_t, size_t, vintWidth_t, const ebmlElement_sp&, const ebmlElement_sp&);
         seekData_t(ebmlID_t, vintWidth_t, off_t, size_t, vintWidth_t, ebmlElement_wp&&);
         seekData_t(ebmlID_t, vintWidth_t, off_t, size_t, vintWidth_t, ebmlElement_wp&&, ebmlMasterElement_wp&&);
         seekData_t(seekData_t&&) = default;

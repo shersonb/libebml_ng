@@ -1,5 +1,5 @@
-import createEbmlModule from "../wasm/libebml_ng.js";
-import wasmBinary from "../wasm/libebml_ng.wasm";
+import createEbmlModule from "../build/wasm/libebml_ng.js";
+import wasmBinary from "../build/wasm/libebml_ng.wasm";
 
 const wasmModulePromise = createEbmlModule({
   wasmBinary,
