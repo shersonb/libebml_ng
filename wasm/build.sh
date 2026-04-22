@@ -2,23 +2,35 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OUT_DIR="${OUT_DIR:-${ROOT_DIR}/build/wasm}"
+OUT_DIR="${ROOT_DIR}/wasm"
+EMSDK_DIR="${EMSDK_DIR:-${ROOT_DIR}/.emsdk}"
+EMSDK_VERSION="${EMSDK_VERSION:-latest}"
+JS_OUT="${OUT_DIR}/libebml_ng.js"
+WASM_OUT="${OUT_DIR}/libebml_ng.wasm"
+SKIP_BUILD=0
+
 JS_OUT="${OUT_DIR}/libebml_ng.js"
 WASM_OUT="${OUT_DIR}/libebml_ng.wasm"
 
-if [[ "${SKIP_WASM_BUILD:-0}" == "1" ]]; then
-  echo "Skipping wasm build because SKIP_WASM_BUILD=1"
-  exit 0
+# 🔥 Require emcc (installed by CI)
+if ! command -v emcc >/dev/null 2>&1; then
+  echo "error: emcc not found. Install Emscripten before running build." >&2
+  exit 1
 fi
 
-if ! command -v emcc >/dev/null 2>&1; then
-  echo "error: emcc not found. Install/activate Emscripten before running wasm/build.sh." >&2
+echo "Using emcc: $(which emcc)"
+
+# ✅ Collect sources safely
+CPP_SOURCES=$(find "${ROOT_DIR}/src/libebml_ng" -type f -name '*.cpp')
+
+if [[ -z "${CPP_SOURCES}" ]]; then
+  echo "error: No C++ source files found." >&2
   exit 1
 fi
 
 mkdir -p "${OUT_DIR}"
-CPP_SOURCES=$(find "${ROOT_DIR}/src/libebml_ng" -type f -name '*.cpp' | tr '\n' ' ')
 
+# 🚀 Build WASM
 emcc \
   ${CPP_SOURCES} \
   "${ROOT_DIR}/wasm/bindings.cpp" \
@@ -34,6 +46,6 @@ emcc \
   -s EXPORTED_RUNTIME_METHODS="['UTF8ToString']" \
   -o "${JS_OUT}"
 
-echo "Built:"
+echo "✅ Built:"
 echo "  ${JS_OUT}"
 echo "  ${WASM_OUT}"
