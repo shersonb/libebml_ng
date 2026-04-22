@@ -763,7 +763,8 @@ namespace ebml {
     }
 
     std::wstring repr(timepoint_t t) {
-        std::time_t time = std::chrono::system_clock::to_time_t(t);
+        auto system_time = std::chrono::time_point_cast<std::chrono::system_clock::duration>(t);
+        std::time_t time = std::chrono::system_clock::to_time_t(system_time);
         std::tm* timeInfo = std::localtime(&time);
 
         std::wostringstream wss;
