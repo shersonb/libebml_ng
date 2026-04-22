@@ -26,23 +26,74 @@ The library uses a standard `autotools` build system.
 
 1. Clone the repository:
 
-@verbatim
+```bash
 git clone https://github.com/shersonb/libebml_ng.git
 cd libebml_ng
-@endverbatim
+```
 
 2. Run the `configure` script. This will check your system for a compatible C++ compiler.
 
-@verbatim
+```bash
 ./configure
-@endverbatim
+```
 
 3. Compile and install the library:
 
-@verbatim
+```bash
 make
 sudo make install
-@endverbatim
+```
+
+## WASM + Cloudflare Workers
+
+This repository now includes a minimal WebAssembly target for Cloudflare Workers.
+
+### Install Emscripten
+
+```bash
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
+./emsdk install latest
+./emsdk activate latest
+source ./emsdk_env.sh
+```
+
+### Build WASM artifacts
+
+From the repository root:
+
+```bash
+./wasm/build.sh
+```
+
+If `emcc` is not already installed, the script auto-installs `emsdk` under `.cache/emsdk` and continues the build.  
+To disable auto-install and use a preconfigured toolchain instead:
+
+```bash
+EMSDK_AUTO_INSTALL=0 ./wasm/build.sh
+```
+
+Expected output files:
+
+- `wasm/libebml_ng.js`
+- `wasm/libebml_ng.wasm`
+
+### Deploy to Cloudflare Workers
+
+1. Install Wrangler:
+
+```bash
+npm install --global wrangler
+```
+
+2. Authenticate and deploy:
+
+```bash
+wrangler login
+wrangler deploy
+```
+
+The worker entrypoint is `worker/index.js` and accepts `POST` requests with EBML binary data in the body.
 
 ## Using the Library
 
@@ -61,4 +112,3 @@ We welcome contributions! Please feel free to open a new issue or submit a pull 
 ## License
 
 This project is licensed under the GNU Lesser General Public License Version 3. See the `LICENSE` file for details.
-
