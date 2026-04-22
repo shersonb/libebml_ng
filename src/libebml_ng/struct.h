@@ -9,9 +9,10 @@
 #include <stdexcept>
 #include <memory>
 
-#ifndef __STDC_IEC_559__
-#error "IEEE 754 is required for floating-point types"
-#endif
+static_assert(
+    std::numeric_limits<float>::is_iec559
+        && std::numeric_limits<double>::is_iec559,
+    "IEEE 754 is required for floating-point types");
 
 namespace ebml {
     /**

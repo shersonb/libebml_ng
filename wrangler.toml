@@ -1,0 +1,8 @@
+name = "libebml-ng-worker"
+main = "worker/index.js"
+compatibility_date = "2026-04-22"
+
+[[rules]]
+type = "CompiledWasm"
+globs = ["build/wasm/*.wasm"]
+fallthrough = true
