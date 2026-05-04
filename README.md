@@ -26,20 +26,20 @@ The library uses a standard `autotools` build system.
 
 1. Clone the repository:
 
-```bash
+```bash id="9jw6dv"
 git clone https://github.com/shersonb/libebml_ng.git
-cd libebml_ng
 ```
 
-2. Run the `configure` script. This will check your system for a compatible C++ compiler.
+2. Enter the project directory and run the `configure` script:
 
-```bash
+```bash id="a3a9s5"
+cd libebml_ng
 ./configure
 ```
 
 3. Compile and install the library:
 
-```bash
+```bash id="ayqhqj"
 make
 sudo make install
 ```
@@ -60,4 +60,4 @@ We welcome contributions! Please feel free to open a new issue or submit a pull 
 
 ## License
 
-This project is licensed under the GNU Lesser General Public License Version 3. See the `LICENSE` file for details 
+This project is licensed under the GNU Lesser General Public License Version 3. See the `LICENSE` file for details.
